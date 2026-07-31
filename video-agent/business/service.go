@@ -54,6 +54,7 @@ func NewService() *Service {
 	}, comments: map[string][]Comment{
 		"video-1": {{ID: "comment-1", VideoID: "video-1", Author: "小鹿", Content: "这个光线好温柔。", CreatedAt: "刚刚"}, {ID: "comment-2", VideoID: "video-1", Author: "阿星", Content: "想知道是哪里拍的。", CreatedAt: "2 分钟前"}, {ID: "comment-3", VideoID: "video-1", Author: "柚子", Content: "好治愈的画面！", CreatedAt: "5 分钟前"}},
 		"video-2": {{ID: "comment-4", VideoID: "video-2", Author: "小明", Content: "咖啡豆是什么？", CreatedAt: "1 分钟前"}, {ID: "comment-5", VideoID: "video-2", Author: "米粒", Content: "这杯看起来太香了。", CreatedAt: "8 分钟前"}, {ID: "comment-6", VideoID: "video-2", Author: "乐乐", Content: "求同款杯子链接。", CreatedAt: "12 分钟前"}},
+		"video-3": {},
 	}, nextID: 2}
 }
 
@@ -121,7 +122,8 @@ func (s *Service) ListComments(videoID string) ([]Comment, error) {
 	if !s.hasVideo(videoID) {
 		return nil, fmt.Errorf("video %q not found", videoID)
 	}
-	return append([]Comment(nil), s.comments[videoID]...), nil
+	comments := make([]Comment, 0, len(s.comments[videoID]))
+	return append(comments, s.comments[videoID]...), nil
 }
 
 func (s *Service) CreateComment(videoID, content string) (Comment, error) {

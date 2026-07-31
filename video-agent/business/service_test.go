@@ -2,6 +2,17 @@ package business
 
 import "testing"
 
+func TestVideoWithoutCommentsReturnsEmptyList(t *testing.T) {
+	s := NewService()
+	comments, err := s.ListComments("video-3")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if comments == nil || len(comments) != 0 {
+		t.Fatalf("expected a non-nil empty comment list, got %#v", comments)
+	}
+}
+
 func TestCommentsAreScopedAndCreated(t *testing.T) {
 	s := NewService()
 	if _, err := s.ListComments("missing"); err == nil {
